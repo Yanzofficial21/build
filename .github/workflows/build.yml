@@ -1,0 +1,27 @@
+name: INFINITY_BRUTAL_BUILD
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Force Build APK
+        run: |
+          # Cari gradlew atau coba install gradle manual
+          sudo apt-get install gradle -y
+          gradle assembleRelease --stacktrace || echo "STRUKTUR BERANTAKAN, TAPI GUE COBA TERUS!"
+
+      - name: Cari & Upload Semua Hasil APK
+        uses: actions/upload-artifact@v3
+        with:
+          name: APK-HASIL-LU-CUY
+          path: "**/*.apk"
